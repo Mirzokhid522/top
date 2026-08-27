@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Strength Rankings</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #191919 !important;
+            color: #ffffff;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Reduced sidebar width */
+        .left-sidebar {
+            flex: 0 0 280px; 
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #212533;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+            border: 1px solid #2e3545;
+        }
+
+        .matrix-table thead tr {
+            background-color: #1f2430;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .matrix-table th, .matrix-table td {
+            padding: 12px 14px;
+            color: #ffffff;
+        }
+
+        .matrix-table tbody tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .matrix-table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Custom conditional background coloring */
+        .row-very-bullish, .row-bullish {
+            background-color: #1d357a;
+            color: #ffffff !important;
+            font-weight: bold;
+        }
+
+        .row-very-bearish, .row-bearish {
+            background-color: #701026;
+            color: #ffffff !important;
+            font-weight: bold;
+        }
+
+        .row-neutral {
+            background-color: #374151;
+            color: #ffffff !important;
+            font-weight: bold;
+        }
+
+        .symbol-col {
+            font-weight: 700;
+        }
+
+        .table-header {
+            background-color: #1f2430;
+            text-align: left;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #ffffff;
+            border-bottom: 1px solid #2e3545;
+        }
+
+        @media(max-width: 900px) {
+            .dashboard-layout {
+                flex-direction: column;
+            }
+            .left-sidebar {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- LEFT SIDEBAR: Currency Strength Rankings -->
+        <div class="left-sidebar">
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th colspan="3" class="table-header">Currency Strength Rankings</th>
+                    </tr>
+                    <tr>
+                        <th>Currency</th>
+                        <th>Bias</th>
+                        <th style="text-align: right;">Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if currency_rankings %}
+                        {% for row in currency_rankings %}
+                        <tr class="{{ row.row_class }}">
+                            <td class="symbol-col">{{ row.currency }}</td>
+                            <td>{{ row.bias }}</td>
+                            <td style="text-align: right;">{{ row.score }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #a0aec0; padding: 20px;">No currency data loaded.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="main-content">
+            <!-- Add your other modules or panels here -->
+        </div>
+
+    </div>
+
+</body>
+</html>
